@@ -168,7 +168,7 @@ function baixarBackupAutomatico(motivo) {
       }),
     );
 
-    a.download = `backup_automatico_${motivo}_${data.temporadaAtual}_${carimbo}.json`;
+    a.download = `backup_automatico_${motivo}_${escaparHTML(data.temporadaAtual)}_${carimbo}.json`;
 
     a.click();
 
@@ -373,7 +373,7 @@ function abrirPerfil(timeId) {
             <div class="rodada" style="margin:6px 0;padding:10px">
               ${escaparHTML(j.fase)}
               ${j.n ? "Rod." + escaparHTML(j.n) : ""}:
-              ${c.nome} ${escaparHTML(pl)} ${f.nome}
+              ${escaparHTML(c.nome)} ${escaparHTML(pl)} ${escaparHTML(f.nome)}
             </div>
           `;
         })
@@ -1143,7 +1143,7 @@ function encerrarTemporada() {
 
   if (
     !confirm(
-      `Encerrar a temporada ${data.temporadaAtual}?\n\nCampeão: ${escaparHTML(campeao.nome)}\n\nOs jogos e a classificação ficarão guardados no histórico, e um backup será baixado automaticamente.`,
+      `Encerrar a temporada ${escaparHTML(data.temporadaAtual)}?\n\nCampeão: ${escaparHTML(campeao.nome)}\n\nOs jogos e a classificação ficarão guardados no histórico, e um backup será baixado automaticamente.`,
     )
   ) {
     return;
@@ -1359,7 +1359,7 @@ function exportarDados() {
     new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
   );
 
-  a.download = `campeonato_v23_${data.temporadaAtual}.json`;
+  a.download = `campeonato_v23_${escaparHTML(data.temporadaAtual)}.json`;
 
   a.click();
 
@@ -1894,7 +1894,7 @@ function renderRodadasAba() {
         html += `
           <div class="rodada">
             <h3>
-              ${rodada.grupo ? rodada.grupo + " - " : ""}
+              ${rodada.grupo ? escaparHTML(rodada.grupo) + " - " : ""}
               Rodada ${escaparHTML(rodada.numero)}
             </h3>
         `;
