@@ -1566,7 +1566,7 @@ function render() {
 
   if (elArt) {
     elArt.textContent = artilheiros[0]
-      ? `${artilheiros[0].nome} (${artilheiros[0].gols})`
+      ? `${escaparHTML(artilheiros[0].nome)} (${escaparHTML(artilheiros[0].gols)})`
       : "—";
   }
 
@@ -1630,7 +1630,7 @@ function render() {
           <tr>
             <td>${i + 1}</td>
             <td>${escaparHTML(j.nome)}</td>
-            <td>${time?.nome || "-"}</td>
+            <td>${escaparHTML(time?.nome || '-')}</td>
             <td>${escaparHTML(j.gols)}</td>
             <td>
               <button class="del" onclick="delJogador(${Number.isSafeInteger(Number(j.id)) ? Number(j.id) : -1})">
@@ -1653,9 +1653,9 @@ function render() {
               <div class="historico-item">
                 <h4 class="destaque">🏆 Temporada ${escaparHTML(h.temporada)}</h4>
 
-                <p>Campeão: ${h.campeao?.nome || "-"}</p>
+                <p>Campeão: ${escaparHTML(h.campeao?.nome || '-')}</p>
 
-                <p>Vice: ${h.vice?.nome || "-"}</p>
+                <p>Vice: ${escaparHTML(h.vice?.nome || '-')}</p>
 
                 <p>
                   Artilheiro:
@@ -1667,12 +1667,12 @@ function render() {
                 </p>
 
                 <p>
-                  Ataque: ${h.melhorAtaque?.nome || "-"}
+                  Ataque: ${escaparHTML(h.melhorAtaque?.nome || '-')}
                   |
-                  Defesa: ${h.melhorDefesa?.nome || "-"}
+                  Defesa: ${escaparHTML(h.melhorDefesa?.nome || '-')}
                 </p>
 
-                <small>${h.dataFim || ""}</small>
+                <small>${escaparHTML(h.dataFim || '')}</small>
 
                 ${
                   h.arquivo
@@ -1719,7 +1719,7 @@ function renderTabelasAba() {
 
         html += `
           <div class="card">
-            <span class="fase-badge">${escaparHTML(fase.nome)} — ${grupo}</span>
+            <span class="fase-badge">${escaparHTML(fase.nome)} — ${escaparHTML(grupo)}</span>
 
             <table>
               <thead>
@@ -1783,7 +1783,7 @@ function renderTabelasAba() {
 
         ${
           concluida && tabela[0]
-            ? `<div class="chave-campeao">🏆 CAMPEÃO: ${tabela[0].nome}</div>`
+            ? `<div class="chave-campeao">🏆 CAMPEÃO: ${escaparHTML(tabela[0].nome)}</div>`
             : ""
         }
 
