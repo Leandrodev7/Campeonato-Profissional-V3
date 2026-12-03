@@ -109,7 +109,7 @@ function validarEstrutura() {
 validarEstrutura();
 
 function save() {
-  if (armazenamentoLocalCorrompido && !servidorCarregado) {
+  if (armazenamentoLocalCorrompido) {
     alert("O armazenamento local está corrompido. A gravação foi bloqueada até a recuperação dos dados do servidor.");
     return;
   }
