@@ -1661,7 +1661,7 @@ function render() {
                   Artilheiro:
                   ${
                     h.artilheiro
-                      ? h.artilheiro.nome + " (" + h.artilheiro.gols + ")"
+                      ? escaparHTML(h.artilheiro.nome + " (" + h.artilheiro.gols + ")")
                       : "-"
                   }
                 </p>
