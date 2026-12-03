@@ -1282,7 +1282,7 @@ function verTemporadaArquivada(indice) {
       (fase.rodadas || []).forEach((r) => {
         jogosHTML += `
           <div class="rodada">
-            <h3>${r.grupo ? r.grupo + " - " : ""}Rodada ${escaparHTML(r.numero)}</h3>
+            <h3>${r.grupo ? escaparHTML(r.grupo) + " - " : ""}Rodada ${escaparHTML(r.numero)}</h3>
             ${(r.jogos || []).map(linhaJogo).join("")}
           </div>
         `;
