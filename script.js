@@ -168,7 +168,7 @@ function baixarBackupAutomatico(motivo) {
       }),
     );
 
-    a.download = `backup_automatico_${motivo}_${escaparHTML(data.temporadaAtual)}_${carimbo}.json`;
+    a.download = `backup_automatico_${motivo}_${data.temporadaAtual}_${carimbo}.json`;
 
     a.click();
 
@@ -259,7 +259,7 @@ function removeTeam(id) {
 
   const t = data.times[index];
 
-  if (!confirm(`Remover ${escaparHTML(t.nome)}? Isso vai reiniciar o campeonato atual.`)) {
+  if (!confirm(`Remover ${t.nome}? Isso vai reiniciar o campeonato atual.`)) {
     return;
   }
 
@@ -407,7 +407,7 @@ function abrirPerfil(timeId) {
       <div class="perfil-stat"><strong>${escaparHTML(t.sg)}</strong><span>SALDO</span></div>
     </div>
 
-    <p>Forma: ${escaparHTML(forma)}</p>
+    <p>Forma: ${forma}</p>
 
     <br>
 
@@ -1143,7 +1143,7 @@ function encerrarTemporada() {
 
   if (
     !confirm(
-      `Encerrar a temporada ${escaparHTML(data.temporadaAtual)}?\n\nCampeão: ${escaparHTML(campeao.nome)}\n\nOs jogos e a classificação ficarão guardados no histórico, e um backup será baixado automaticamente.`,
+      `Encerrar a temporada ${data.temporadaAtual}?\n\nCampeão: ${campeao.nome}\n\nOs jogos/ e a classificação ficarão guardados no histórico, e um backup será baixado automaticamente.`,
     )
   ) {
     return;
@@ -1359,7 +1359,7 @@ function exportarDados() {
     new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
   );
 
-  a.download = `campeonato_v23_${escaparHTML(data.temporadaAtual)}.json`;
+  a.download = `campeonato_v23_${data.temporadaAtual}.json`;
 
   a.click();
 
@@ -1566,7 +1566,7 @@ function render() {
 
   if (elArt) {
     elArt.textContent = artilheiros[0]
-      ? `${escaparHTML(artilheiros[0].nome)} (${escaparHTML(artilheiros[0].gols)})`
+      ? `${artilheiros[0].nome} (${artilheiros[0].gols})`
       : "—";
   }
 
@@ -1832,7 +1832,7 @@ function renderTabelasAba() {
                     <td>${escaparHTML(t.gp)}</td>
                     <td>${escaparHTML(t.gc)}</td>
                     <td>${escaparHTML(t.sg)}</td>
-                    <td><div class="forma">${escaparHTML(forma)}</div></td>
+                    <td><div class="forma">${forma}</div></td>
                   </tr>
                 `;
               })
