@@ -13,7 +13,22 @@ const LINHA_ID = 1;
 
 const STORAGE_KEY = "campeonato_profissional_v23";
 
-let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+let armazenamentoLocalCorrompido = false;
+let data = {};
+
+try {
+  const conteudoLocal = localStorage.getItem(STORAGE_KEY);
+  if (conteudoLocal !== null) {
+    const dadosLocais = JSON.parse(conteudoLocal);
+    if (!dadosLocais || typeof dadosLocais !== "object" || Array.isArray(dadosLocais)) {
+      throw new Error("Estrutura local inválida.");
+    }
+    data = dadosLocais;
+  }
+} catch (erro) {
+  armazenamentoLocalCorrompido = true;
+  console.error("Os dados locais não puderam ser lidos. O conteúdo original foi preservado.", erro);
+}
 
 /* Estado da nuvem */
 let nuvemAtiva =
@@ -87,6 +102,11 @@ function validarEstrutura() {
 validarEstrutura();
 
 function save() {
+  if (armazenamentoLocalCorrompido && !servidorCarregado) {
+    alert("O armazenamento local está corrompido. A gravação foi bloqueada até a recuperação dos dados do servidor.");
+    return;
+  }
+
   validarEstrutura();
 
   // Visitante não pode alterar nada: descarta a mudança e recarrega do servidor
@@ -1357,6 +1377,12 @@ async function importarDados() {
     return;
   }
 
+  if (arquivo.size > 5 * 1024 * 1024) {
+    alert("O backup excede o limite de 5 MB.");
+    document.getElementById("arquivoImportar").value = "";
+    return;
+  }
+
   const leitor = new FileReader();
 
   leitor.onload = async (e) => {
@@ -2413,6 +2439,7 @@ async function carregarDoServidor(forcar = false) {
     validarEstrutura();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     servidorCarregado = true;
+    armazenamentoLocalCorrompido = false;
     render();
     atualizarBarra();
   } catch (err) {
