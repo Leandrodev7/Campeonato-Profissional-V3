@@ -1576,7 +1576,7 @@ function render() {
     grid.innerHTML = tabela
       .map(
         (t, i) => `
-          <div class="time-card" onclick="abrirPerfil('${escaparHTML(t.id)}')">
+          <div class="time-card" onclick="abrirPerfil(decodeURIComponent('${encodeURIComponent(String(t.id))}'))">
             <div class="pos">${realizados > 0 ? i + 1 + "º" : "-"}</div>
 
             <div class="nome">${escaparHTML(t.nome)}</div>
@@ -1596,7 +1596,7 @@ function render() {
             <button
               class="del"
               style="margin-top:12px"
-              onclick="event.stopPropagation(); removeTeam('${escaparHTML(t.id)}')"
+              onclick="event.stopPropagation(); removeTeam(decodeURIComponent('${encodeURIComponent(String(t.id))}'))"
             >
               Excluir
             </button>
@@ -1633,7 +1633,7 @@ function render() {
             <td>${time?.nome || "-"}</td>
             <td>${escaparHTML(j.gols)}</td>
             <td>
-              <button class="del" onclick="delJogador(${escaparHTML(j.id)})">
+              <button class="del" onclick="delJogador(${Number.isSafeInteger(Number(j.id)) ? Number(j.id) : -1})">
                 Excluir
               </button>
             </td>
