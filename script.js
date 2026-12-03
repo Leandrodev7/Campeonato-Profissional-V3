@@ -318,7 +318,7 @@ function abrirPerfil(timeId) {
 
   const forma =
     obterForma(timeId)
-      .map((r) => `<span class="bol ${r}">${r}</span>`)
+      .map((r) => { const resultado = ["V", "E", "D"].includes(r) ? r : ""; return `<span class="bol ${resultado}">${resultado}</span>`; })
       .join("") || "<span style='color:#999'>sem jogos</span>";
 
   const jog = data.jogadores.filter((j) => String(j.timeId) === idStr);
@@ -372,8 +372,8 @@ function abrirPerfil(timeId) {
           return `
             <div class="rodada" style="margin:6px 0;padding:10px">
               ${escaparHTML(j.fase)}
-              ${j.n ? "Rod." + j.n : ""}:
-              ${c.nome} ${pl} ${f.nome}
+              ${j.n ? "Rod." + escaparHTML(j.n) : ""}:
+              ${c.nome} ${escaparHTML(pl)} ${f.nome}
             </div>
           `;
         })
@@ -407,7 +407,7 @@ function abrirPerfil(timeId) {
       <div class="perfil-stat"><strong>${escaparHTML(t.sg)}</strong><span>SALDO</span></div>
     </div>
 
-    <p>Forma: ${forma}</p>
+    <p>Forma: ${escaparHTML(forma)}</p>
 
     <br>
 
@@ -1808,7 +1808,7 @@ function renderTabelasAba() {
             ${tabela
               .map((t, i) => {
                 const forma = obterForma(t.id)
-                  .map((r) => `<span class="bol ${r}">${r}</span>`)
+                  .map((r) => { const resultado = ["V", "E", "D"].includes(r) ? r : ""; return `<span class="bol ${resultado}">${resultado}</span>`; })
                   .join("");
 
                 const pos =
@@ -1832,7 +1832,7 @@ function renderTabelasAba() {
                     <td>${escaparHTML(t.gp)}</td>
                     <td>${escaparHTML(t.gc)}</td>
                     <td>${escaparHTML(t.sg)}</td>
-                    <td><div class="forma">${forma}</div></td>
+                    <td><div class="forma">${escaparHTML(forma)}</div></td>
                   </tr>
                 `;
               })
@@ -1981,7 +1981,7 @@ function renderRodadasAba() {
 
           html += `
             <div class="jogo-info">
-              <span>${nomeCasa}</span>
+              <span>${escaparHTML(nomeCasa)}</span>
 
               <span class="placar">
                 ${
@@ -1991,7 +1991,7 @@ function renderRodadasAba() {
                 }
               </span>
 
-              <span>${nomeFora}</span>
+              <span>${escaparHTML(nomeFora)}</span>
 
               ${
                 pronto
